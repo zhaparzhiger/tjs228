@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+/* ====================== TAILWIND v4 THEME ====================== */
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  /* Sidebar */
+  --color-sidebar-background: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  /* Role colors */
+  --color-school: hsl(var(--school-color));
+  --color-district: hsl(var(--district-color));
+  --color-mobile: hsl(var(--mobile-color));
+  --color-police: hsl(var(--police-color));
+  --color-health: hsl(var(--health-color));
+  --color-regional: hsl(var(--regional-color));
+  --color-admin: hsl(var(--admin-color));
+  --color-social: hsl(var(--social-color));
+}
+
+/* ====================== BASE LAYER ====================== */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  html {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+}
+
+/* ====================== CSS VARIABLES ====================== */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+
+    /* Chart colors */
+    --chart-1: 221.2 83.2% 53.3%;
+    --chart-2: 142.1 76.2% 36.3%;
+    --chart-3: 355.7 100% 54.7%;
+    --chart-4: 47.9 95.8% 53.1%;
+    --chart-5: 262.1 83.3% 57.8%;
+    --chart-6: 199 89% 48%;
+    --chart-7: 31 100% 60%;
+    --chart-8: 326 100% 60%;
+
+    /* Role-specific colors */
+    --school-color: 142.1 76.2% 36.3%;
+    --district-color: 221.2 83.2% 53.3%;
+    --mobile-color: 31 100% 60%;
+    --police-color: 47.9 95.8% 53.1%;
+    --health-color: 355.7 100% 54.7%;
+    --regional-color: 262.1 83.3% 57.8%;
+    --admin-color: 0 84.2% 50.2%;
+    --social-color: 180 100% 40%;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222.2 84% 4.9%;
+    --sidebar-primary: 222.2 47.4% 11.2%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 40% 96.1%;
+    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 221.2 83.2% 53.3%;
+    --sidebar-icon: 221.2 83.2% 53.3%;
+    --sidebar-active: 221.2 83.2% 53.3%;
+    --sidebar-active-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+
+    /* Chart colors dark */
+    --chart-1: 217.2 91.2% 59.8%;
+    --chart-2: 142.1 76.2% 45.3%;
+    --chart-3: 355.7 100% 65.7%;
+    --chart-4: 47.9 95.8% 65.1%;
+    --chart-5: 262.1 83.3% 67.8%;
+    --chart-6: 199 89% 58%;
+    --chart-7: 31 100% 70%;
+    --chart-8: 326 100% 70%;
+
+    /* Role colors dark */
+    --school-color: 142.1 76.2% 45.3%;
+    --district-color: 217.2 91.2% 59.8%;
+    --mobile-color: 31 100% 70%;
+    --police-color: 47.9 95.8% 65.1%;
+    --health-color: 355.7 100% 65.7%;
+    --regional-color: 262.1 83.3% 67.8%;
+    --admin-color: 0 84.2% 60.2%;
+    --social-color: 180 100% 50%;
+
+    /* Sidebar dark */
+    --sidebar-background: 222.2 47.4% 11.2%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 210 40% 98%;
+    --sidebar-primary-foreground: 222.2 47.4% 11.2%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-ring: 224.3 76.3% 48%;
+    --sidebar-icon: 217.2 91.2% 59.8%;
+    --sidebar-active: 217.2 91.2% 59.8%;
+    --sidebar-active-foreground: 0 0% 100%;
+  }
+}
+
+/* ====================== ANIMATIONS ====================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+.animate-slide-in-right { animation: slideInRight 0.6s ease-out forwards; }
+.animate-slide-in-up { animation: slideInUp 0.6s ease-out forwards; }
+.animate-pulse-once { animation: pulse 1s ease-in-out; }
+.animate-shake { animation: shake 0.5s ease-in-out; }
+
+/* ====================== CUSTOM SCROLLBAR ====================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.7);
+}
+
+/* ====================== ROLE HEADERS ====================== */
+.header-school   { background: linear-gradient(135deg, hsl(var(--school-color)), hsl(var(--school-color) / 0.8)); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+.header-district { background: linear-gradient(135deg, hsl(var(--district-color)), hsl(var(--district-color) / 0.8)); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+.header-mobile   { background: linear-gradient(135deg, hsl(var(--mobile-color)), hsl(var(--mobile-color) / 0.8)); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+.header-police   { background: linear-gradient(135deg, hsl(var(--police-color)), hsl(var(--police-color) / 0.8)); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+.header-health   { background: linear-gradient(135deg, hsl(var(--health-color)), hsl(var(--health-color) / 0.8)); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+.header-regional { background: linear-gradient(135deg, hsl(var(--regional-color)), hsl(var(--regional-color) / 0.8)); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+.header-admin    { background: linear-gradient(135deg, hsl(var(--admin-color)), hsl(var(--admin-color) / 0.8)); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+.header-social   { background: linear-gradient(135deg, hsl(var(--social-color)), hsl(var(--social-color) / 0.8)); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+
+/* ====================== ENHANCED CARD ====================== */
+.enhanced-card {
+  transition: all 0.3s ease;
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.1), 0 2px 6px -1px rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  background-color: hsl(var(--card) / 0.98);
+}
+
+.enhanced-card:hover {
+  box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.1), 0 2px 6px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* ====================== SIDEBAR ====================== */
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: 0;
+  margin-bottom: 0;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-item:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-item.active {
+  border-left: 3px solid currentColor;
+}
+
+.sidebar-icon {
+  margin-right: 0.75rem;
+}
+
+/* Role specific sidebar */
+[data-role="admin"] .sidebar-item.active { background-color: hsl(var(--admin-color)); color: white; }
+[data-role="school"] .sidebar-item.active { background-color: hsl(var(--school-color)); color: white; }
+[data-role="district"] .sidebar-item.active { background-color: hsl(var(--district-color)); color: white; }
+[data-role="mobile"] .sidebar-item.active { background-color: hsl(var(--mobile-color)); color: white; }
+[data-role="police"] .sidebar-item.active { background-color: hsl(var(--police-color)); color: white; }
+[data-role="health"] .sidebar-item.active { background-color: hsl(var(--health-color)); color: white; }
+[data-role="regional"] .sidebar-item.active { background-color: hsl(var(--regional-color)); color: white; }
+[data-role="social"] .sidebar-item.active { background-color: hsl(var(--social-color)); color: white; }
+
+/* ====================== ОСТАЛЬНЫЕ ТВОИ СТИЛИ ====================== */
+/* (добавь сюда всё остальное из твоего старого файла — таблицы, responsive, формы и т.д.) */
+
+.table-container, .users-table-container, .chart-container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Добавь остальные медиа-запросы и классы сюда, если нужно */
+
+@media (max-width: 768px) {
+  .enhanced-card {
+    padding: 0.75rem;
+  }
+}

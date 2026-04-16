@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# === Next.js + Turbopack (самое важное) ===
+.next/
+.swc/
+out/
+build/
+dist/
+
+# Turbopack dev cache — именно он создаёт файлы по 100-200+ МБ
+.next/dev/cache/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
